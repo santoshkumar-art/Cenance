@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User theme and clock display preferences without storing PII or API keys.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching the document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in account controls.",
+          "maxLength": 100
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "description": "Preferred UI color theme."
+        },
+        "clockMode": {
+          "type": "string",
+          "enum": ["24h", "12h"],
+          "description": "Preferred clock face format."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "theme", "clockMode", "createdAt", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A time-blocked task displayed on the Clock, Flowchart, and Tasks pages. Never stores API keys.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "startMinutes": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "color": { "type": "string", "enum": ["emerald", "teal", "sky", "indigo", "amber", "rose"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "category": { "type": "string", "maxLength": 32 },
+        "completed": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 280 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "dateKey",
+        "startMinutes",
+        "durationMinutes",
+        "color",
+        "priority",
+        "category",
+        "completed",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DayFlow": {
+      "title": "DayFlow",
+      "description": "Interactive flowchart graph (nodes and edges) for a single day dateKey.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "nodes": { "type": "array" },
+        "edges": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "dateKey", "nodes", "edges", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user planner preferences document."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "User's scheduled clock tasks."
+    },
+    "/users/{userId}/flows/{dateId}": {
+      "schema": { "$ref": "#/entities/DayFlow" },
+      "description": "User's connected task flowcharts partitioned by YYYY-MM-DD."
+    }
+  }
+}

@@ -1,0 +1,27 @@
+appId: app.cadence.planner
+productName: Cadence
+copyright: Copyright © 2026 Cadence
+directories:
+  output: release
+files:
+  - dist/**/*
+  - electron/**/*
+  - public/cadence-icon.svg
+  - package.json
+win:
+  target:
+    - nsis
+    - portable
+  artifactName: "${productName}-${version}-win-${arch}.${ext}"
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Office
+  maintainer: Cadence Desktop
+  artifactName: "${productName}-${version}-linux-${arch}.${ext}"

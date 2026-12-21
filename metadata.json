@@ -1,0 +1,6 @@
+{
+  "name": "Cadence",
+  "description": "An interactive multi-page task planner featuring a radial clock schedule, connected flowchart canvas, and modular AI provider agent that maps your day automatically.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
